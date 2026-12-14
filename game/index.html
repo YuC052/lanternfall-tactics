@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Tactics — a turn-based tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🏮</div>
+      <div>
+        <h1>Lanternfall Tactics</h1>
+        <p>Hold the lantern bridge until dawn</p>
+      </div>
+    </div>
+    <div id="turn-order-wrap">
+      <div class="turn-label">TURN ORDER · <span id="round-label">Round 1</span></div>
+      <div id="turn-order" aria-label="Turn order"></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound" class="icon-btn" title="Toggle sound">🔊</button>
+      <button id="btn-help" class="icon-btn" title="How to play">?</button>
+      <button id="btn-restart" class="icon-btn" title="Restart battle">↻</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="832" height="576"></canvas>
+      <div id="phase-banner" class="hidden"></div>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <div id="overlay-emoji">🏮</div>
+          <h2 id="overlay-title">Lanternfall Tactics</h2>
+          <p id="overlay-text"></p>
+          <button id="overlay-btn">Begin the battle</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div id="objective" class="card">
+        <div class="card-title">⚔️ Objective</div>
+        <p>Defeat the <b>Gloom Captain</b> and rout the raiders. Keep at least one lantern-keeper standing.</p>
+        <div id="army-bars">
+          <div class="army-row"><span class="dot ally"></span> Lantern-keepers <b id="ally-count"></b></div>
+          <div class="army-row"><span class="dot foe"></span> Gloom raiders <b id="foe-count"></b></div>
+        </div>
+      </div>
+
+      <div id="unit-card" class="card">
+        <div class="card-title">Selected unit</div>
+        <div id="unit-body"><p class="muted">Click a glowing unit when its turn comes.</p></div>
+      </div>
+
+      <div id="forecast" class="card hidden">
+        <div class="card-title">Combat forecast</div>
+        <div id="forecast-body"></div>
+      </div>
+
+      <div id="actions" class="card">
+        <button id="btn-wait" disabled>Wait <kbd>Space</kbd></button>
+        <button id="btn-undo" disabled>Undo move</button>
+      </div>
+
+      <div id="log-card" class="card">
+        <div class="card-title">Battle log</div>
+        <ul id="log"></ul>
+      </div>
+
+      <p class="hint">Mouse: click unit → blue tile to move → red target to attack.<br>
+      Keyboard: arrows move cursor, <kbd>Enter</kbd> confirm, <kbd>Esc</kbd> cancel.</p>
+    </aside>
+  </main>
+</div>
+
+<div id="help" class="hidden">
+  <div id="help-card">
+    <h2>How to play</h2>
+    <ul>
+      <li>Units act one at a time in <b>speed order</b> (top bar). The active unit glows.</li>
+      <li>On your unit's turn, click a <span class="sw blue"></span> blue tile to move, then click a <span class="sw red"></span> red-ringed enemy to attack — or press <b>Wait</b>.</li>
+      <li>Archers strike from 2–3 tiles, mages splash neighbours, clerics heal allies (click a green-ringed friend).</li>
+      <li>Forest and hills cost 2 movement and grant +2 defence. The fort heals its holder each round.</li>
+      <li>Defenders counterattack if you stand inside their range. Watch the forecast!</li>
+      <li>Rout every raider to win. If all lantern-keepers fall, the bridge goes dark.</li>
+    </ul>
+    <button id="help-close">Got it</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
